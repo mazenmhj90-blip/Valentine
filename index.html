@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Surprise 💘</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9ec7 0%, #ff6b9d 50%, #ffc0cb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        p {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .btn {
+            background: #fff;
+            color: #ff6b9d;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            font-family: inherit;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-large {
+            padding: 1.2rem 3rem;
+            font-size: 1.4rem;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.3);
+            height: 8px;
+            width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .progress-fill {
+            background: #fff;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            position: fixed;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        /* Challenge 1: Catch the Heart */
+        .heart-btn {
+            font-size: 4rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            animation: pulse 1s infinite;
+            transition: transform 0.2s;
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .moving-heart {
+            position: absolute;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Challenge 2: Hold Button */
+        .hold-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hold-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 100%;
+            background: #ff6b9d;
+            width: 0%;
+            transition: width 0.1s linear;
+            border-radius: 50px;
+        }
+
+        .hold-btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Challenge 3: Choice Buttons */
+        .choice-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .choice-btn {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* Challenge 4: Love Meter */
+        .meter-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 2rem 0;
+        }
+
+        .meter-slider {
+            width: 100%;
+            height: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .meter-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .meter-slider::-moz-range-thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .meter-value {
+            font-size: 2rem;
+            color: #fff;
+            margin-top: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Challenge 5: Countdown */
+        .countdown-display {
+            font-size: 4rem;
+            color: #fff;
+            margin: 2rem 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .countdown-btn {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .countdown-btn.active {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        /* Challenge 6: Moving Button */
+        .moving-btn-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin: 2rem 0;
+        }
+
+        .moving-btn {
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        /* Challenge 7: Card Revealing */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 500px;
+            width: 100%;
+            margin: 2rem 0;
+        }
+
+        .card {
+            aspect-ratio: 2/3;
+            background: #fff;
+            border-radius: 15px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            touch-action: manipulation;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #ff6b9d, #ff9ec7);
+        }
+
+        .card-front {
+            background: #fff;
+            transform: rotateY(180deg);
+            color: #ff6b9d;
+            padding: 0.5rem;
+        }
+
+        .card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .card.matched {
+            opacity: 0.7;
+            cursor: default;
+        }
+
+        .card.disabled {
+            pointer-events: none;
+        }
+
+        .card.revealed {
+            cursor: default;
+        }
+
+        /* Success Message */
+        .success-message {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-top: 1rem;
+            animation: bounce 0.5s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Final Screen */
+        .celebration {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: bounce 1s infinite;
+        }
+
+        .valentine-question {
+            font-size: 2.5rem;
+            margin: 2rem 0;
+        }
+
+        .yes-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .yes-btn {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            h2 {
+                font-size: 1.4rem;
+            }
+            p {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+            .btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+                min-height: 48px; /* Better touch target */
+            }
+            .btn-large {
+                padding: 1rem 2.5rem;
+                font-size: 1.2rem;
+            }
+            .progress-bar {
+                width: 200px;
+                top: 10px;
+            }
+            .progress-text {
+                top: 22px;
+                font-size: 0.8rem;
+            }
+            .screen {
+                padding: 1.5rem;
+            }
+            #challenge7.screen {
+                padding: 1rem 0.8rem;
+            }
+            /* Challenge 1: Heart button */
+            .heart-btn {
+                font-size: 3rem;
+            }
+            /* Challenge 4: Love Meter */
+            .meter-container {
+                max-width: 100%;
+                margin: 1.5rem 0;
+            }
+            .meter-value {
+                font-size: 1.5rem;
+            }
+            /* Challenge 5: Countdown */
+            .countdown-display {
+                font-size: 3rem;
+                margin: 1.5rem 0;
+            }
+            /* Challenge 6: Moving Button */
+            .moving-btn-container {
+                height: 150px;
+                margin: 1.5rem 0;
+            }
+            /* Challenge 7: Cards */
+            .cards-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+                max-width: 100%;
+                margin: 0.8rem 0;
+                padding: 0 0.3rem;
+            }
+            .card {
+                aspect-ratio: 3/4;
+                min-height: 0;
+                max-height: calc((100vh - 200px) / 5);
+            }
+            .card-face {
+                font-size: 1.5rem;
+            }
+            .card-front {
+                padding: 0.2rem;
+            }
+            #challenge7 h2 {
+                font-size: 1.2rem;
+                margin-bottom: 0.5rem;
+            }
+            #challenge7 p {
+                font-size: 0.9rem;
+                margin-bottom: 0.8rem;
+            }
+            /* Success messages */
+            .success-message {
+                font-size: 1.2rem;
+            }
+            /* Final screen */
+            .celebration {
+                font-size: 2.5rem;
+            }
+            .valentine-question {
+                font-size: 1.8rem;
+                margin: 1.5rem 0;
+            }
+            .yes-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .yes-btn {
+                min-width: 100%;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            p {
+                font-size: 0.95rem;
+            }
+            .progress-bar {
+                width: 180px;
+            }
+            .cards-container {
+                gap: 0.4rem;
+                margin: 0.6rem 0;
+                padding: 0 0.2rem;
+            }
+            .card {
+                min-height: 0;
+                max-height: calc((100vh - 180px) / 5);
+            }
+            .card-face {
+                font-size: 1.3rem;
+            }
+            .card-front {
+                padding: 0.15rem;
+            }
+            #challenge7 h2 {
+                font-size: 1.1rem;
+                margin-bottom: 0.4rem;
+            }
+            #challenge7 p {
+                font-size: 0.85rem;
+                margin-bottom: 0.6rem;
+            }
+            #challenge7.screen {
+                padding: 0.8rem 0.5rem;
+            }
+            .countdown-display {
+                font-size: 2.5rem;
+            }
+            .valentine-question {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText"></div>
+
+    <!-- INTRO SCREENS -->
+    <div class="screen active" id="intro1">
+        <h1>Hey My Sweet cute girl 💗</h1>
+        <p>I made something just for you pookie 🌚...</p>
+        <button class="btn btn-large" onclick="nextScreen()">Continue</button>
+    </div>
+
+    <div class="screen" id="intro2">
+        <h1>This isn't just a website, I am not that basic 😅...</h1>
+        <p>It's a little game 😌</p>
+        <button class="btn btn-large" onclick="nextScreen()">Tell me more</button>
+    </div>
+
+    <div class="screen" id="intro3">
+        <h1>Before I ask you something important...</h1>
+        <p>You have to pass a few challenges 😏</p>
+        <button class="btn btn-large" onclick="startChallenges()">👉 Start the Challenges 🎮</button>
+    </div>
+
+    <!-- CHALLENGE 1: Catch the Heart -->
+    <div class="screen" id="challenge1">
+        <h2>Challenge 1 / 7</h2>
+        <p>Catch the heart! 💖</p>
+        <div class="moving-btn-container">
+            <button class="heart-btn moving-heart" id="movingHeart" onclick="completeChallenge(1)">💖</button>
+        </div>
+        <div id="success1" class="success-message" style="display: none;">Gotcha! 💕</div>
+    </div>
+
+    <!-- CHALLENGE 2: Hold the Button -->
+    <div class="screen" id="challenge2">
+        <h2>Challenge 2 / 7</h2>
+        <p>Hold this button for 3 seconds... don't let go! 💪</p>
+        <button class="btn hold-btn" id="holdButton" onmousedown="startHold()" onmouseup="stopHold()" ontouchstart="startHold()" ontouchend="stopHold()">
+            <div class="hold-progress" id="holdProgress"></div>
+            <span class="hold-btn-text">Hold Me! 👆</span>
+        </button>
+        <div id="success2" class="success-message" style="display: none;">That is my strong girl! 💪✨</div>
+    </div>
+
+    <!-- CHALLENGE 3: Funny Choice -->
+    <div class="screen" id="challenge3">
+        <h2>Challenge 3 / 7</h2>
+        <p>Who's cuter? 😊</p>
+        <div class="choice-container">
+            <button class="btn choice-btn" onclick="completeChallenge(3)">You! 💖</button>
+            <button class="btn choice-btn" onclick="completeChallenge(3)">Me! 😏</button>
+        </div>
+        <div id="success3" class="success-message" style="display: none;">Haha, good choice! 😄</div>
+    </div>
+
+    <!-- CHALLENGE 4: Love Meter -->
+    <div class="screen" id="challenge4">
+        <h2>Challenge 4 / 7</h2>
+        <p>How much do you love this? 💕</p>
+        <div class="meter-container">
+            <input type="range" min="0" max="100" value="0" class="meter-slider" id="loveMeter" oninput="updateMeter(this.value)">
+            <div class="meter-value" id="meterValue">0%</div>
+        </div>
+        <button class="btn" id="meterBtn" onclick="checkMeter()" style="display: none;">That's perfect! 💖</button>
+        <div id="success4" class="success-message" style="display: none;">I knew it! 😈💕</div>
+    </div>
+
+    <!-- CHALLENGE 5: Countdown Tease -->
+    <div class="screen" id="challenge5">
+        <h2>Challenge 5 / 7</h2>
+        <p>Don't click anything for 5 seconds... 😏</p>
+        <div class="countdown-display" id="countdown">5</div>
+        <button class="btn countdown-btn" id="countdownBtn" onclick="completeChallenge(5)" disabled>Wait for it... ⏳</button>
+        <div id="success5" class="success-message" style="display: none;">You're so patient! ⏰✨</div>
+    </div>
+
+    <!-- CHALLENGE 6: Moving Button -->
+    <div class="screen" id="challenge6">
+        <h2>Challenge 6 / 7</h2>
+        <p>Try to catch me! 😄</p>
+        <div class="moving-btn-container">
+            <button class="btn moving-btn" id="movingBtn" onclick="completeChallenge(6)">Catch me! 🏃</button>
+        </div>
+        <div id="success6" class="success-message" style="display: none;">You got me! 🎯</div>
+    </div>
+
+    <!-- CHALLENGE 7: Card Matching -->
+    <div class="screen" id="challenge7">
+        <h2>Challenge 7 / 7</h2>
+        <p>Find all the matching pairs! 🎴</p>
+        <div class="cards-container" id="cardsContainer">
+            <!-- Cards will be generated by JavaScript -->
+        </div>
+        <div id="success7" class="success-message" style="display: none;">Perfect matches ✨</div>
+    </div>
+
+    <!-- LETTER SECTION -->
+    <div class="screen" id="letter1">
+        <h1>You did it! 🏆</h1>
+        <p>You passed all the challenges! I am so proud of you! Now lets see if you can pass this one... 😏</p>
+        <button class="btn btn-large" onclick="nextScreen()">Continue</button>
+    </div>
+
+    <div class="screen" id="letter2">
+        <h1>I wanted to do something special</h1>
+        <p>Something no matter how simple it looks, I just feel that it shows how much you mean to me 💕</p>
+        <button class="btn btn-large" onclick="nextScreen()">Aww 💖</button>
+    </div>
+
+    <div class="screen" id="letter3">
+        <h1>Every moment with you</h1>
+        <p>Feels like a challenge worth taking... and winning ✨</p>
+        <button class="btn btn-large" onclick="nextScreen()">Continue</button>
+    </div>
+
+    <div class="screen" id="letter4">
+        <h1>You make every day brighter</h1>
+        <p>And I wanted to tell you in a special way 💖</p>
+        <button class="btn btn-large" onclick="nextScreen()">💕</button>
+    </div>
+
+    <!-- FINAL REVEAL -->
+    <div class="screen" id="final">
+        <div class="celebration">🎉✨🎊</div>
+        <div class="valentine-question">Will you be my Valentine? 💘</div>
+        <div class="yes-buttons">
+            <button class="btn yes-btn btn-large" onclick="sayYes()">YES 💖</button>
+            <button class="btn yes-btn btn-large" onclick="sayYes()">OF COURSE 💘</button>
+        </div>
+    </div>
+
+    <!-- CELEBRATION SCREEN -->
+    <div class="screen" id="celebration">
+        <div class="celebration">💖💕💖</div>
+        <h1>YAY! 🎉</h1>
+        <p>You made my day! 💘</p>
+        <p>Happy Valentine's Day, beautiful! ✨</p>
+    </div>
+
+    <script>
+        let currentScreen = 0;
+        let challengesCompleted = 0;
+        const totalChallenges = 7;
+        const screens = [
+            'intro1', 'intro2', 'intro3',
+            'challenge1', 'challenge2', 'challenge3', 'challenge4', 'challenge5', 'challenge6', 'challenge7',
+            'letter1', 'letter2', 'letter3', 'letter4',
+            'final', 'celebration'
+        ];
+
+        // Hold button variables
+        let holdInterval = null;
+        let holdProgress = 0;
+
+        // Countdown variables
+        let countdownInterval = null;
+        let countdownTime = 5;
+
+        // Moving button variables
+        let moveInterval = null;
+        let heartMoveInterval = null;
+
+        // Card matching variables
+        let flippedCards = [];
+        let matchedPairs = 0;
+        const totalPairs = 5;
+        let isChecking = false;
+        
+        // Card images - 5 pairs (using all 5 images from pics folder = 10 cards)
+        const cardImages = [
+            'pics/1.jpeg',
+            'pics/2.jpeg',
+            'pics/3.jpeg',
+            'pics/4.jpeg',
+            'pics/5.jpeg',
+        ];
+
+        function showScreen(index) {
+            screens.forEach((screen, i) => {
+                document.getElementById(screen).classList.toggle('active', i === index);
+            });
+            currentScreen = index;
+            updateProgress();
+        }
+
+        function nextScreen() {
+            if (currentScreen < screens.length - 1) {
+                showScreen(currentScreen + 1);
+            }
+        }
+
+        function startChallenges() {
+            showScreen(3); // Start at challenge 1 (after 3 intro screens)
+        }
+
+        function updateProgress() {
+            const challengeIndex = currentScreen - 3; // Subtract intro screens (3 total)
+            if (challengeIndex >= 0 && challengeIndex < totalChallenges) {
+                const progress = ((challengeIndex + 1) / totalChallenges) * 100;
+                document.getElementById('progressFill').style.width = progress + '%';
+                document.getElementById('progressText').textContent = `Challenge ${challengeIndex + 1} / ${totalChallenges}`;
+            } else {
+                document.getElementById('progressFill').style.width = '0%';
+                document.getElementById('progressText').textContent = '';
+            }
+        }
+
+        function completeChallenge(challengeNum) {
+            const successEl = document.getElementById(`success${challengeNum}`);
+            if (successEl) {
+                successEl.style.display = 'block';
+            }
+
+            // Stop heart movement if challenge 1 is completed
+            if (challengeNum === 1) {
+                stopMovingHeart();
+            }
+
+            challengesCompleted++;
+            
+            setTimeout(() => {
+                if (currentScreen < screens.length - 2) { // Don't go past final screen
+                    nextScreen();
+                    initializeChallenge(currentScreen);
+                }
+            }, 1500);
+        }
+
+        function initializeChallenge(screenIndex) {
+            // Challenge 1: Start moving heart
+            if (screenIndex === 3) {
+                startMovingHeart();
+            }
+
+            // Challenge 2: Reset hold button
+            if (screenIndex === 4) {
+                holdProgress = 0;
+                document.getElementById('holdProgress').style.width = '0%';
+            }
+
+            // Challenge 4: Reset love meter
+            if (screenIndex === 6) {
+                document.getElementById('loveMeter').value = 0;
+                document.getElementById('meterValue').textContent = '0%';
+                document.getElementById('meterBtn').style.display = 'none';
+                document.getElementById('success4').style.display = 'none';
+            }
+
+            // Challenge 5: Start countdown
+            if (screenIndex === 7) {
+                countdownTime = 5;
+                document.getElementById('countdown').textContent = '5';
+                document.getElementById('countdownBtn').disabled = true;
+                document.getElementById('countdownBtn').classList.remove('active');
+                document.getElementById('countdownBtn').textContent = 'Wait for it... ⏳';
+                startCountdown();
+            }
+
+            // Challenge 6: Start moving button
+            if (screenIndex === 8) {
+                startMovingButton();
+            }
+
+            // Challenge 7: Reset cards
+            if (screenIndex === 9) {
+                resetCards();
+            }
+        }
+
+        // Challenge 2: Hold Button
+        function startHold() {
+            holdInterval = setInterval(() => {
+                holdProgress += 1;
+                const progressPercent = (holdProgress / 30) * 100; // 30 = 3 seconds at 100ms intervals
+                document.getElementById('holdProgress').style.width = progressPercent + '%';
+                
+                if (holdProgress >= 30) {
+                    stopHold();
+                    completeChallenge(2);
+                }
+            }, 100);
+        }
+
+        function stopHold() {
+            if (holdInterval) {
+                clearInterval(holdInterval);
+                holdInterval = null;
+            }
+            if (holdProgress < 30) {
+                holdProgress = 0;
+                document.getElementById('holdProgress').style.width = '0%';
+            }
+        }
+
+        // Challenge 4: Love Meter
+        function updateMeter(value) {
+            document.getElementById('meterValue').textContent = value + '%';
+            if (value >= 100) {
+                document.getElementById('meterBtn').style.display = 'block';
+            }
+        }
+
+        function checkMeter() {
+            const value = parseInt(document.getElementById('loveMeter').value);
+            if (value < 100) {
+                // Auto-fill to 100 😈
+                document.getElementById('loveMeter').value = 100;
+                document.getElementById('meterValue').textContent = '100%';
+            }
+            completeChallenge(4);
+        }
+
+        // Challenge 5: Countdown
+        function startCountdown() {
+            countdownInterval = setInterval(() => {
+                countdownTime--;
+                document.getElementById('countdown').textContent = countdownTime;
+                
+                if (countdownTime <= 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('countdownBtn').disabled = false;
+                    document.getElementById('countdownBtn').classList.add('active');
+                    document.getElementById('countdownBtn').textContent = 'Continue! ✅';
+                }
+            }, 1000);
+        }
+
+        // Challenge 1: Moving Heart
+        function startMovingHeart() {
+            const container = document.querySelector('#challenge1 .moving-btn-container');
+            const heart = document.getElementById('movingHeart');
+            if (!container || !heart) return;
+            
+            // Wait a bit for container to be rendered
+            setTimeout(() => {
+                const containerRect = container.getBoundingClientRect();
+                const heartRect = heart.getBoundingClientRect();
+                
+                // Set initial random position
+                const maxX = containerRect.width - heartRect.width;
+                const maxY = containerRect.height - heartRect.height;
+                heart.style.left = Math.random() * maxX + 'px';
+                heart.style.top = Math.random() * maxY + 'px';
+                
+                heartMoveInterval = setInterval(() => {
+                    const maxX = containerRect.width - heartRect.width;
+                    const maxY = containerRect.height - heartRect.height;
+                    const randomX = Math.random() * maxX;
+                    const randomY = Math.random() * maxY;
+                    
+                    heart.style.left = randomX + 'px';
+                    heart.style.top = randomY + 'px';
+                }, 700);
+            }, 100);
+        }
+
+        function stopMovingHeart() {
+            if (heartMoveInterval) {
+                clearInterval(heartMoveInterval);
+                heartMoveInterval = null;
+            }
+        }
+
+        // Challenge 6: Moving Button
+        function startMovingButton() {
+            const container = document.querySelector('.moving-btn-container');
+            const btn = document.getElementById('movingBtn');
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = btn.getBoundingClientRect();
+            
+            moveInterval = setInterval(() => {
+                const maxX = containerRect.width - btnRect.width;
+                const maxY = containerRect.height - btnRect.height;
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                btn.style.left = randomX + 'px';
+                btn.style.top = randomY + 'px';
+            }, 800);
+        }
+
+        function stopMovingButton() {
+            if (moveInterval) {
+                clearInterval(moveInterval);
+                moveInterval = null;
+            }
+        }
+
+        // Challenge 7: Card Matching Game
+        function createMatchingCards() {
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = '';
+            
+            // Create pairs: each image appears twice
+            const cardPairs = [];
+            cardImages.forEach((img, index) => {
+                cardPairs.push({ id: index, image: img });
+                cardPairs.push({ id: index, image: img });
+            });
+            
+            // Shuffle cards
+            for (let i = cardPairs.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cardPairs[i], cardPairs[j]] = [cardPairs[j], cardPairs[i]];
+            }
+            
+            // Create card elements
+            cardPairs.forEach((pair, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.pairId = pair.id;
+                card.dataset.cardIndex = index;
+                card.onclick = () => flipCard(card);
+                
+                card.innerHTML = `
+                    <div class="card-face card-back">?</div>
+                    <div class="card-face card-front">
+                        <img src="${pair.image}" alt="Card ${pair.id}" />
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function flipCard(cardElement) {
+            // Don't allow flipping if checking, already flipped, or matched
+            if (isChecking || 
+                cardElement.classList.contains('flipped') || 
+                cardElement.classList.contains('matched') ||
+                cardElement.classList.contains('disabled')) {
+                return;
+            }
+
+            // Flip the card
+            cardElement.classList.add('flipped');
+            flippedCards.push(cardElement);
+
+            // If 2 cards are flipped, check for match
+            if (flippedCards.length === 2) {
+                isChecking = true;
+                setTimeout(checkMatch, 600);
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            const pairId1 = card1.dataset.pairId;
+            const pairId2 = card2.dataset.pairId;
+
+            if (pairId1 === pairId2) {
+                // Match found!
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                
+                if (matchedPairs >= totalPairs) {
+                    // All pairs matched!
+                    setTimeout(() => {
+                        completeChallenge(7);
+                    }, 500);
+                }
+            } else {
+                // No match - flip back
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+            }
+
+            // Reset for next turn
+            flippedCards = [];
+            isChecking = false;
+        }
+
+        function resetCards() {
+            matchedPairs = 0;
+            flippedCards = [];
+            isChecking = false;
+            createMatchingCards();
+            document.getElementById('success7').style.display = 'none';
+        }
+
+        // Final: Say Yes
+        function sayYes() {
+            createConfetti();
+            setTimeout(() => {
+                showScreen(screens.length - 1); // Show celebration screen
+            }, 500);
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#ffc0cb', '#fff', '#ff9ec7'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 50);
+            }
+        }
+
+        // Initialize first screen
+        showScreen(0);
+    </script>
+</body>
+</html>
